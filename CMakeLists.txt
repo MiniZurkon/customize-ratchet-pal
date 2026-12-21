@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.20)
+project(customize_ratchet LANGUAGES C CXX)
+if(DEFINED OPENRAC_SDK)
+    set(OpenRACMod_DIR "${OPENRAC_SDK}/cmake")
+endif()
+find_package(OpenRACMod 1.28 REQUIRED)
+openrac_add_mod(customize_ratchet MANIFEST openrac-mod.json SOURCES src/customize.c)
+target_compile_features(customize_ratchet PRIVATE c_std_11)

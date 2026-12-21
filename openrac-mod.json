@@ -1,0 +1,99 @@
+{
+  "format": 2,
+  "id": "customize-ratchet-pal",
+  "name": "Customize Ratchet (PAL)",
+  "version": "0.2.7",
+  "description": "Independent body and headgear appearance for Locked & Loaded.",
+  "type": "native",
+  "api": "1.28",
+  "games": {
+    "rac2": [
+      "pal"
+    ]
+  },
+  "plugin": {
+    "windows-x86_64": "lib/windows-x86_64/customize_ratchet.dll"
+  },
+  "hooks": [],
+  "multiplayer": "solo",
+  "settings": [
+    {
+      "key": "body",
+      "name": "Body",
+      "type": "choice",
+      "default": "Match purchased armor",
+      "choices": [
+        {
+          "value": "Match purchased armor",
+          "name": "Match purchased armor"
+        },
+        {
+          "value": "Commando Suit",
+          "name": "Commando Suit"
+        },
+        {
+          "value": "Tetrafiber",
+          "name": "Tetrafiber"
+        },
+        {
+          "value": "Duraplate",
+          "name": "Duraplate"
+        },
+        {
+          "value": "Electrosteel",
+          "name": "Electrosteel"
+        },
+        {
+          "value": "Carbonox",
+          "name": "Carbonox"
+        }
+      ],
+      "description": "Starting appearance for each session."
+    },
+    {
+      "key": "headgear",
+      "name": "Headgear",
+      "type": "choice",
+      "default": "Match body",
+      "choices": [
+        {
+          "value": "Match body",
+          "name": "Match body"
+        },
+        {
+          "value": "Off",
+          "name": "Off"
+        },
+        {
+          "value": "Commando",
+          "name": "Commando"
+        },
+        {
+          "value": "Biker",
+          "name": "Biker"
+        }
+      ]
+    },
+    {
+      "key": "oxygen",
+      "name": "Oxygen mask",
+      "type": "choice",
+      "default": "Automatic",
+      "choices": [
+        {
+          "value": "Automatic",
+          "name": "Automatic"
+        },
+        {
+          "value": "Always on",
+          "name": "Always on"
+        },
+        {
+          "value": "Off",
+          "name": "Off"
+        }
+      ]
+    }
+  ],
+  "assets": "assets"
+}
