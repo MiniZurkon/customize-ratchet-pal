@@ -1,0 +1,7 @@
+{
+  "description": "Mix armor, headgear, masks, eyewear and wrenches for Ratchet in Locked and Loaded (PAL), with a Wardrobe screen in the pause menu. Seven new armors, from a caped knight to steam-powered clockwork, and six weapon skins. Looks only: your bought armor still sets defense. Windows x64.",
+  "tags": ["cosmetic"],
+  "impact": ["cosmetic"],
+  "aiAssisted": true,
+  "links": { "bugs": "https://github.com/MiniZurkon/customize-ratchet-pal/issues" }
+}

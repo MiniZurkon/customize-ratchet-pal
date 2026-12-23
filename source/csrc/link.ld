@@ -1,0 +1,5 @@
+api = 0x1800710d0; plugin = 0x1800710c8; headgear = 0x1800710b0; goggles_off = 0x1800710a4; last_scene_slot = 0x1800030e0; update_menu = 0x180001253; body_names = 0x180004b98; choice = 0x1800710c0; cooldown = 0x1800710b4; mask = 0x1800710ac; wrench_choice = 0x1800710bc; restore_pending = 0x1800710b8; courier_armor = 0x1800710dc;
+equal = 0x180001500; head_visual = 0x1800015e2; valid_moby = 0x18000103d; frame = 0x1800025cf; scene_list = 0x18004d020;
+SECTIONS { .text 0x180075200 : { *(.text*) *(.rodata*) . = ALIGN(8); *(.data.rel.ro*) } .bss 0x180098000 : { *(.bss*) *(COMMON) } /DISCARD/ : { *(.eh_frame*) *(.comment) *(.note*) } }
+imp_GetModuleHandleW = 0x180097200; imp_VirtualProtect = 0x180097208; imp_FlushInstructionCache = 0x180097210; imp_GetCurrentProcess = 0x180097218; imp_GetModuleFileNameW = 0x180097220; imp_CreateFileW = 0x180097228; imp_GetFileSize = 0x180097230; imp_ReadFile = 0x180097238; imp_CloseHandle = 0x180097240; imp_VirtualAlloc = 0x180097248;
+image_base = 0x180000000;

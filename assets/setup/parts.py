@@ -240,3 +240,13 @@ def write_prop(path, parts, name):
            "meshes": [{"primitives": prims}]}
     with open(path, "wb") as f:
         f.write(w.glb(doc))
+
+
+def write_skin(path, parts, name):
+    """Parts that keep their joints and weights, for write_class to put in a look: a mesh, no skeleton."""
+    w = _Writer()
+    prims = [w.primitive(p, True) for p in parts if p["tris"]]
+    doc = {"scene": 0, "scenes": [{"nodes": [0]}], "nodes": [{"name": name, "mesh": 0}],
+           "meshes": [{"primitives": prims}]}
+    with open(path, "wb") as f:
+        f.write(w.glb(doc))

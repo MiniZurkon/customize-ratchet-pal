@@ -2,10 +2,10 @@
   "format": 2,
   "id": "customize-ratchet-pal",
   "name": "Customize Ratchet (PAL)",
-  "version": "0.2.7",
+  "version": "2.0.0",
   "description": "Independent body and headgear appearance for Locked & Loaded.",
   "type": "native",
-  "api": "1.28",
+  "api": "1.33",
   "games": {
     "rac2": [
       "pal"
@@ -14,7 +14,11 @@
   "plugin": {
     "windows-x86_64": "lib/windows-x86_64/customize_ratchet.dll"
   },
-  "hooks": [],
+  "hooks": [
+    "rac2.player.update",
+    "rac2.player.take_damage",
+    "rac2.combat.get_hit"
+  ],
   "multiplayer": "solo",
   "settings": [
     {
@@ -46,6 +50,34 @@
         {
           "value": "Carbonox",
           "name": "Carbonox"
+        },
+        {
+          "value": "Courier Armor",
+          "name": "Courier Armor"
+        },
+        {
+          "value": "Wraith Armor",
+          "name": "Wraith Armor"
+        },
+        {
+          "value": "Shade Armor",
+          "name": "Shade Armor"
+        },
+        {
+          "value": "Whiteout Armor",
+          "name": "Whiteout Armor"
+        },
+        {
+          "value": "Santa Suit",
+          "name": "Santa Suit"
+        },
+        {
+          "value": "Champion Armor",
+          "name": "Champion Armor"
+        },
+        {
+          "value": "Clockwork Armor",
+          "name": "Clockwork Armor"
         }
       ],
       "description": "Starting appearance for each session."
@@ -71,29 +103,175 @@
         {
           "value": "Biker",
           "name": "Biker"
+        },
+        {
+          "value": "Biker (goggles off)",
+          "name": "Biker (goggles off)"
+        },
+        {
+          "value": "Courier Helmet",
+          "name": "Courier Helmet"
+        },
+        {
+          "value": "Wraith Helmet",
+          "name": "Wraith Helmet"
+        },
+        {
+          "value": "Shade Hood",
+          "name": "Shade Hood"
+        },
+        {
+          "value": "Furnace Helmet",
+          "name": "Furnace Helmet"
+        },
+        {
+          "value": "Santa Hat",
+          "name": "Santa Hat"
+        },
+        {
+          "value": "Match owned",
+          "name": "Match owned"
+        },
+        {
+          "value": "Champion Helm",
+          "name": "Champion Helm"
+        },
+        {
+          "value": "Orrery",
+          "name": "Orrery"
         }
       ]
     },
     {
       "key": "oxygen",
-      "name": "Oxygen mask",
+      "name": "Mask",
       "type": "choice",
       "default": "Automatic",
       "choices": [
         {
           "value": "Automatic",
-          "name": "Automatic"
+          "name": "Oxygen (automatic)"
         },
         {
           "value": "Always on",
-          "name": "Always on"
+          "name": "Oxygen (always on)"
         },
         {
           "value": "Off",
           "name": "Off"
+        },
+        {
+          "value": "Courier (automatic)",
+          "name": "Courier (automatic)"
+        },
+        {
+          "value": "Courier (always on)",
+          "name": "Courier (always on)"
+        },
+        {
+          "value": "Santa Beard",
+          "name": "Santa Beard"
         }
       ]
+    },
+    {
+      "key": "eyewear",
+      "name": "Eyewear",
+      "type": "choice",
+      "default": "Off",
+      "choices": [
+        {
+          "value": "Off",
+          "name": "Off"
+        },
+        {
+          "value": "Storm Goggles",
+          "name": "Storm Goggles"
+        },
+        {
+          "value": "Holo Visor",
+          "name": "Holo Visor"
+        },
+        {
+          "value": "Holo Visor (automatic)",
+          "name": "Holo Visor (automatic)"
+        }
+      ]
+    },
+    {
+      "key": "hide_clank",
+      "name": "Hide Clank",
+      "type": "bool",
+      "default": false,
+      "description": "Leaves Clank and his pack out of the picture. He is still there, and the packs work."
+    },
+    {
+      "key": "santa_bell",
+      "name": "Santa's bell",
+      "type": "bool",
+      "default": true,
+      "description": "The bell on the Santa Suit's tail jingles as Ratchet walks, runs and lands."
+    },
+    {
+      "key": "wrench",
+      "name": "Wrench",
+      "type": "choice",
+      "default": "Match owned wrench",
+      "choices": [
+        {
+          "value": "Match owned wrench",
+          "name": "Match owned wrench"
+        },
+        {
+          "value": "OmniWrench 8000",
+          "name": "OmniWrench 8000"
+        },
+        {
+          "value": "OmniWrench 10000",
+          "name": "OmniWrench 10000"
+        },
+        {
+          "value": "OmniWrench 12000",
+          "name": "OmniWrench 12000"
+        },
+        {
+          "value": "Candy Cane",
+          "name": "Candy Cane"
+        },
+        {
+          "value": "Singularity",
+          "name": "Singularity"
+        },
+        {
+          "value": "Nightfall",
+          "name": "Nightfall"
+        },
+        {
+          "value": "Vowbreaker",
+          "name": "Vowbreaker"
+        },
+        {
+          "value": "Stoker",
+          "name": "Stoker"
+        },
+        {
+          "value": "Monkey Business",
+          "name": "Monkey Business"
+        }
+      ]
+    },
+    {
+      "key": "more_looks",
+      "name": "More suit slots",
+      "type": "bool",
+      "default": true,
+      "description": "OpenRAC draws eight suits. This raises that limit in memory while the game runs, for the mod's extra suits."
     }
   ],
-  "assets": "assets"
+  "assets": "assets",
+  "load": {
+    "before": [
+      "rac2-model-swap-framework"
+    ]
+  }
 }
